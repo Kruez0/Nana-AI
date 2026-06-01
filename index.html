@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Magic Mirror 鏡中世界</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #BA98A5;
+            overflow-x: hidden;
+        }
+
+        /* ===== Navbar ===== */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            background-color: #fff;
+            padding: 0.6rem 2rem;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+        }
+
+        .navbar-brand {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #000;
+            letter-spacing: 2px;
+            text-decoration: none;
+        }
+
+        .navbar-nav {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-link {
+            display: inline-block;
+            font-size: 1.4rem;
+            color: #000;
+            padding: 10px;
+            margin: 0 8px;
+            font-weight: 500;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .nav-link:hover {
+            background-color: #ffc107;
+            color: #fff;
+        }
+
+        /* ===== Shared section wrapper ===== */
+        .full-width-wrapper {
+            position: relative;
+            width: 100%;
+            background-color: #BA98A5;
+            color: #fff;
+            padding: 60px 10vw;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        /* ===== Home ===== */
+        #home .hero-text {
+            position: relative;
+            z-index: 2;
+            padding-right: 40vw;
+        }
+
+        #home .hero-text h1 {
+            font-size: 4rem;
+            font-weight: bold;
+            line-height: 1.1;
+        }
+
+        #home .hero-text h2 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            margin: 10px 0 8px;
+            color: #ffe9b0;
+        }
+
+        #home .hero-text .tagline {
+            font-size: 1.1rem;
+            font-weight: 500;
+            font-style: italic;
+            max-width: 36ch;
+            margin-bottom: 10px;
+            text-align: left;
+            opacity: 0.95;
+        }
+
+        #home .hero-text p {
+            font-size: 0.95rem;
+            margin: 5px 0;
+            text-align: justify;
+        }
+
+        .hero-image {
+            position: absolute;
+            right: 0;
+            top: 0;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .hero-image img {
+            height: 100%;
+            width: auto;
+            object-fit: cover;
+            border-radius: 0 0 0 15px;
+        }
+
+        /* ===== Introduction ===== */
+        #introduction {
+            padding-top: 30px;
+            padding-bottom: 30px;
+        }
+
+        #introduction .hero-text {
+            position: relative;
+            z-index: 2;
+            width: 65%;
+            margin-left: auto;
+        }
+
+        .hero-text-box {
+            background-color: rgba(0, 0, 0, 0.45);
+            padding: 28px 32px;
+            border-radius: 15px;
+            backdrop-filter: blur(5px);
+        }
+
+        #introduction .hero-text h1 {
+            font-size: 2.4rem;
+            font-weight: bold;
+            margin-bottom: 0.6rem;
+        }
+
+        #introduction .hero-text p {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin: 8px 0;
+            text-align: justify;
+        }
+
+        #introduction .hero-image {
+            width: 35vw;
+            height: 100%;
+            top: 0;
+            left: 0;
+            right: auto;
+        }
+
+        #introduction .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 0 0 15px 0;
+        }
+
+        /* ===== Overview ===== */
+        #overview {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        #overview .section-title {
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        #overview .section-title h1 {
+            font-size: 3rem;
+            font-weight: bold;
+        }
+
+        .content-box {
+            background-color: #8a6d7a;
+            border-radius: 15px;
+            padding: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            min-height: 60vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .overview-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .overview-stack .content-box img {
+            max-width: 100%;
+            max-height: 70vh;
+            object-fit: contain;
+        }
+
+        .horizontal-scroll-container {
+            width: 100%;
+            overflow-x: auto;
+            white-space: nowrap;
+            padding: 5px 0;
+        }
+
+        .horizontal-scroll-container img {
+            height: 60vh;
+            width: auto;
+            margin-right: 10px;
+            object-fit: contain;
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        .horizontal-scroll-container img:last-child {
+            margin-right: 0;
+        }
+
+        /* ===== Results ===== */
+        #results {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        #results .section-title {
+            margin-bottom: 30px;
+        }
+
+        #results .section-title h1 {
+            font-size: 3rem;
+            font-weight: bold;
+        }
+
+        .video-wrapper {
+            width: 90%;
+            max-width: 1080px;
+            margin: 0 auto;
+        }
+
+        .video-link {
+            display: inline-block;
+            margin-bottom: 16px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #ffe9b0;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .video-link:hover {
+            color: #fff;
+            text-decoration: underline;
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            max-width: 100%;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+            border-radius: 12px;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem;
+            }
+
+            .nav-link {
+                font-size: 1.1rem;
+                margin: 0 4px;
+            }
+
+            .full-width-wrapper {
+                flex-direction: column;
+                height: auto;
+                min-height: auto;
+                padding: 40px 20px;
+            }
+
+            #home .hero-text,
+            #introduction .hero-text {
+                max-width: 100%;
+                padding-right: 0;
+                text-align: center;
+            }
+
+            #home .hero-text h1 {
+                font-size: 2.2rem;
+            }
+
+            #introduction .hero-text h1 {
+                font-size: 2rem;
+            }
+
+            .hero-image,
+            #introduction .hero-image {
+                position: static;
+                width: 100%;
+                height: auto;
+                margin-top: 20px;
+            }
+
+            .hero-image img {
+                height: auto;
+                width: 100%;
+                object-fit: contain;
+                pointer-events: auto;
+                border-radius: 15px;
+            }
+
+            .horizontal-scroll-container img {
+                height: 45vh;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== Navbar ===== -->
+    <header>
+        <nav class="navbar">
+            <a class="navbar-brand" href="#home">NANA</a>
+            <ul class="navbar-nav">
+                <li><a class="nav-link" href="#home">Home</a></li>
+                <li><a class="nav-link" href="#introduction">Introduction</a></li>
+                <li><a class="nav-link" href="#overview">Overview</a></li>
+                <li><a class="nav-link" href="#results">Results</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- ===== Home ===== -->
+        <section id="home" class="full-width-wrapper">
+            <div class="hero-text">
+                <h1>Hi, I'm Nana! </h1>
+                <h2>The VTuber who chats, helps, and never sleeps.</h2>
+                <p class="tagline">Your voice-powered AI assistant — ask anything, get real answers, instantly.</p>
+                <p>Made By: Kelly 劉佩芬</p>
+            </div>
+            <div class="hero-image">
+                <img src="images/nana_hi.png" alt="Nana">
+            </div>
+        </section>
+
+        <!-- ===== Introduction ===== -->
+        <section id="introduction" class="full-width-wrapper">
+            <div class="hero-text hero-text-box">
+                <h1>Project Introduction</h1>
+                <p>
+                    Nana is an AI interactive assistant who not only chats naturally like ChatGPT but also offers accurate, personalized answers about our university using a Retrieval-Augmented Generation (RAG) system. This allows her to respond to questions such as the number of majors offered or the name of the principal with up-to-date and reliable information specific to our school. To make interactions more engaging, we&rsquo;ve also added custom animations that give Nana a cute and expressive personality, making her not just informative but also fun to talk to!
+                </p>
+                <p>
+                    Nana 是一位 AI 互動助理，能像 ChatGPT 一樣自然對話，並透過 RAG 系統提供準確且個人化的校園資訊，搭配可愛的動畫表情，讓互動更生動有趣。
+                </p>
+                <p>
+                    Nana は AI 対話アシスタントです。ChatGPT のように自然に会話しながら、RAG システムで大学に関する正確な情報を提供し、可愛いアニメーション表情で楽しく交流できます。
+                </p>
+            </div>
+            <div class="hero-image">
+                <img src="images/nana_raise hands.png" alt="Nana">
+            </div>
+        </section>
+
+        <!-- ===== Overview ===== -->
+        <section id="overview" class="full-width-wrapper">
+            <div class="section-title">
+                <h1>Project Overview</h1>
+            </div>
+            <div class="overview-stack">
+                <div class="content-box"><img src="images/Workflow_1.jpg" alt="Workflow 1"></div>
+                <div class="content-box"><img src="images/Workflow_2.jpg" alt="Workflow 2"></div>
+                <div class="content-box"><img src="images/Body_1.jpg" alt="Body 1"></div>
+                <div class="content-box"><img src="images/Body_2.jpg" alt="Body 2"></div>
+                <div class="content-box">
+                    <div class="horizontal-scroll-container">
+                        <img src="images/Expression_3.png" alt="Expression 3">
+                        <img src="images/Expression_1.png" alt="Expression 1">
+                        <img src="images/Expression_2.png" alt="Expression 2">
+                    </div>
+                </div>
+                <div class="content-box"><img src="images/Unity.png" alt="Unity results"></div>
+                <div class="content-box"><img src="images/Nana_dance.png" alt="Nana dance"></div>
+            </div>
+        </section>
+
+        <!-- ===== Results ===== -->
+        <section id="results" class="full-width-wrapper">
+            <div class="section-title">
+                <h1>Results</h1>
+            </div>
+            <div class="video-wrapper">
+                <a class="video-link" href="https://www.youtube.com/watch?v=YRPWilhpQyw" target="_blank" rel="noopener">
+                    ▶ Video link of Nana on YouTube
+                </a>
+                <div class="video-container">
+                    <iframe
+                        src="https://www.youtube.com/embed/YRPWilhpQyw"
+                        title="Nana Magic Mirror demo"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>
